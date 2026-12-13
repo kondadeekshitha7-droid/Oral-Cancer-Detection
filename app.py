@@ -20,7 +20,7 @@ st.markdown("""
 
 /* MAIN BACKGROUND */
 .stApp {
-    background-color: #F0F8FA;
+    background-color: #F0F8FA !important;
     color: #263B46;
 }
 
@@ -32,37 +32,49 @@ st.markdown("""
 
 /* LIGHT BLUE SIDEBAR */
 [data-testid="stSidebar"] {
-    background-color: #DCEFF7;
+    background-color: #DCEFF7 !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background-color: #DCEFF7 !important;
 }
 
 /* SIDEBAR TEXT */
-[data-testid="stSidebar"] * {
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] div {
     color: #244B60 !important;
 }
 
-/* SIDEBAR DIVIDERS */
+/* SIDEBAR DIVIDER */
 [data-testid="stSidebar"] hr {
-    border-color: #B5D5E3;
+    border-color: #B5D5E3 !important;
+}
+
+/* MAIN TITLE */
+.main-title {
+    text-align: center;
+    color: #087E8B;
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    text-align: center;
+    color: #54717C;
+    font-size: 18px;
+    margin-bottom: 25px;
 }
 
 /* HEADINGS */
 h1, h2, h3 {
     color: #087E8B !important;
-}
-
-/* MAIN TITLE */
-.main-title {
-    color: #087E8B;
-    text-align: center;
-    font-size: 38px;
-    font-weight: 800;
-}
-
-/* SUBTITLE */
-.subtitle {
-    color: #54717C;
-    text-align: center;
-    font-size: 18px;
 }
 
 /* BUTTON */
@@ -71,12 +83,13 @@ h1, h2, h3 {
     color: white !important;
     border: none !important;
     border-radius: 10px !important;
+    padding: 12px 20px !important;
     font-weight: bold !important;
-    padding: 12px !important;
 }
 
 .stButton > button:hover {
     background-color: #065F68 !important;
+    color: white !important;
 }
 
 /* FILE UPLOADER */
@@ -87,7 +100,7 @@ h1, h2, h3 {
     padding: 15px;
 }
 
-/* RESULT METRICS */
+/* METRIC CARDS */
 [data-testid="stMetric"] {
     background-color: white;
     padding: 18px;
@@ -95,9 +108,21 @@ h1, h2, h3 {
     border: 1px solid #D6E9EC;
 }
 
-/* IMAGES */
+[data-testid="stMetricValue"] {
+    color: #087E8B !important;
+    font-weight: bold;
+}
+
+/* IMAGE */
 [data-testid="stImage"] img {
     border-radius: 12px;
+}
+
+/* RESULT HEADING */
+.result-heading {
+    color: #087E8B;
+    font-size: 25px;
+    font-weight: bold;
 }
 
 /* FOOTER */
@@ -110,6 +135,8 @@ h1, h2, h3 {
 
 </style>
 """, unsafe_allow_html=True)
+
+
 # ---------------- PROJECT DIRECTORY ----------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -119,7 +146,8 @@ MODEL_PATH = os.path.join(
     "EfficientNet_B0_Oral_Cancer.pth"
 )
 
-# ---------------- MODEL LOADING ----------------
+
+# ---------------- LOAD MODEL ----------------
 
 @st.cache_resource
 def load_model():
@@ -129,9 +157,7 @@ def load_model():
     )
 
     if not os.path.isfile(MODEL_PATH):
-        raise FileNotFoundError(
-            "Trained model file is missing."
-        )
+        raise FileNotFoundError("Model file not found!")
 
     checkpoint = torch.load(
         MODEL_PATH,
@@ -167,6 +193,7 @@ transform = transforms.Compose([
     )
 ])
 
+
 # ---------------- SIDEBAR ----------------
 
 with st.sidebar:
@@ -177,10 +204,10 @@ with st.sidebar:
 
     st.divider()
 
-    st.subheader("How to use")
+    st.subheader("How to Use")
 
     st.write("""
-    1. Select an oral image.
+    1. Upload an oral image.
     2. Preview the uploaded image.
     3. Click Analyse Image.
     4. View the classification result.
@@ -193,7 +220,7 @@ with st.sidebar:
     st.write("Architecture: EfficientNet-B0")
     st.write("Framework: PyTorch")
     st.write("Classes: Cancer / Non-Cancer")
-    st.write("Input size: 224 × 224")
+    st.write("Input Size: 224 × 224")
 
     st.divider()
 
@@ -206,21 +233,24 @@ with st.sidebar:
 # ---------------- MAIN HEADER ----------------
 
 st.markdown(
-    '<div class="main-title">🦷 Oral Cancer Detection System</div>',
+    '<div class="main-title">'
+    '🦷 Oral Cancer Detection System'
+    '</div>',
     unsafe_allow_html=True
 )
 
 st.markdown(
-    '<div class="subtitle">AI-Based Oral Image Screening</div>',
+    '<div class="subtitle">'
+    'AI-Based Oral Image Screening'
+    '</div>',
     unsafe_allow_html=True
 )
-
-st.write("")
 
 st.info(
     "Upload an oral image to obtain an experimental "
     "Cancer / Non-Cancer classification."
 )
+
 
 # ---------------- IMAGE UPLOAD ----------------
 
@@ -228,9 +258,9 @@ st.subheader("📤 Upload Oral Image")
 
 uploaded_file = st.file_uploader(
     "Choose an image",
-    type=["jpg", "jpeg", "png"],
-    help="Supported formats: JPG, JPEG and PNG"
+    type=["jpg", "jpeg", "png"]
 )
+
 
 if uploaded_file is not None:
 
@@ -238,7 +268,9 @@ if uploaded_file is not None:
 
         image = Image.open(uploaded_file).convert("RGB")
 
-        left, right = st.columns([1, 1])
+        left, right = st.columns(2)
+
+        # IMAGE PREVIEW
 
         with left:
 
@@ -250,8 +282,11 @@ if uploaded_file is not None:
             )
 
             st.caption(
-                f"Image dimensions: {image.width} × {image.height}"
+                f"Image dimensions: "
+                f"{image.width} × {image.height}"
             )
+
+        # IMAGE ANALYSIS
 
         with right:
 
@@ -267,116 +302,116 @@ if uploaded_file is not None:
                 use_container_width=True
             )
 
-            if predict_button:
+        # ---------------- PREDICTION ----------------
 
-                try:
+        if predict_button:
 
-                    with st.spinner("Analysing image..."):
+            try:
 
-                        model, device = load_model()
+                with st.spinner("Analysing image..."):
 
-                        image_tensor = transform(
-                            image
-                        ).unsqueeze(0).to(device)
+                    model, device = load_model()
 
-                        with torch.no_grad():
+                    image_tensor = transform(
+                        image
+                    ).unsqueeze(0).to(device)
 
-                            outputs = model(image_tensor)
+                    with torch.no_grad():
 
-                            probabilities = torch.softmax(
-                                outputs,
-                                dim=1
-                            )[0]
+                        outputs = model(image_tensor)
 
-                        classes = [
-                            "Cancer",
-                            "Non-Cancer"
-                        ]
+                    probabilities = torch.softmax(
+                        outputs,
+                        dim=1
+                    )[0]
 
-                        predicted_index = (
-                            probabilities.argmax().item()
-                        )
+                    # Confirm this order against
+                    # your original training code.
+                    classes = [
+                        "Cancer",
+                        "Non-Cancer"
+                    ]
 
-                        prediction = classes[predicted_index]
-
-                        confidence = (
-                            probabilities[predicted_index].item()
-                            * 100
-                        )
-
-                    st.divider()
-
-                    st.subheader("📊 Prediction Result")
-
-                    if prediction == "Cancer":
-
-                        st.error(
-                            "Cancer class predicted"
-                        )
-
-                        st.warning(
-                            "Please seek evaluation by a "
-                            "qualified healthcare professional."
-                        )
-
-                    else:
-
-                        st.success(
-                            "Non-Cancer class predicted"
-                        )
-
-                        st.info(
-                            "This result does not rule out "
-                            "oral cancer or other disease."
-                        )
-
-                    st.metric(
-                        "Model Confidence",
-                        f"{confidence:.2f}%"
+                    predicted_index = (
+                        probabilities.argmax().item()
                     )
 
-                    st.write("### Class Probabilities")
+                    prediction = classes[predicted_index]
 
-                    cancer_score = (
-                        probabilities[0].item()
+                    confidence = (
+                        probabilities[predicted_index].item()
+                        * 100
                     )
 
-                    non_cancer_score = (
-                        probabilities[1].item()
-                    )
+                # ---------------- RESULT ----------------
 
-                    st.write("Cancer")
+                st.divider()
 
-                    st.progress(cancer_score)
+                st.markdown(
+                    '<div class="result-heading">'
+                    '📊 Prediction Result'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
 
-                    st.write(
-                        f"{cancer_score * 100:.2f}%"
-                    )
+                if prediction == "Cancer":
 
-                    st.write("Non-Cancer")
-
-                    st.progress(non_cancer_score)
-
-                    st.write(
-                        f"{non_cancer_score * 100:.2f}%"
-                    )
-
-                    st.divider()
+                    st.error("Cancer class predicted")
 
                     st.warning(
-                        "MEDICAL DISCLAIMER: This application "
-                        "is an experimental research prototype. "
-                        "It is not clinically validated and "
-                        "cannot diagnose or rule out cancer. "
-                        "Consult a qualified healthcare professional "
-                        "for proper examination."
+                        "Please seek evaluation by a "
+                        "qualified healthcare professional."
                     )
 
-                except Exception as e:
+                else:
 
-                    st.error(
-                        f"Prediction error: {str(e)}"
+                    st.success("Non-Cancer class predicted")
+
+                    st.info(
+                        "This result does not rule out "
+                        "oral cancer or other disease."
                     )
+
+                # ---------------- CONFIDENCE ----------------
+
+                st.metric(
+                    "Model Confidence",
+                    f"{confidence:.2f}%"
+                )
+
+                # ---------------- PROBABILITIES ----------------
+
+                st.subheader("Class Probabilities")
+
+                cancer_score = probabilities[0].item()
+                non_cancer_score = probabilities[1].item()
+
+                st.write("Cancer")
+                st.progress(cancer_score)
+                st.write(f"{cancer_score * 100:.2f}%")
+
+                st.write("Non-Cancer")
+                st.progress(non_cancer_score)
+                st.write(f"{non_cancer_score * 100:.2f}%")
+
+                # ---------------- DISCLAIMER ----------------
+
+                st.divider()
+
+                st.warning(
+                    "MEDICAL DISCLAIMER: This application "
+                    "is an experimental academic research "
+                    "prototype. It is not clinically validated "
+                    "and cannot diagnose or rule out cancer. "
+                    "Consult a qualified healthcare professional "
+                    "for proper examination."
+                )
+
+            except Exception as e:
+
+                st.error(
+                    f"Prediction error: {str(e)}"
+                )
 
     except Exception as e:
 
