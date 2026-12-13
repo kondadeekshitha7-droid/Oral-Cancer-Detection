@@ -14,68 +14,96 @@ st.set_page_config(
 )
 
 # ---------------- CUSTOM CSS ----------------
+
 st.markdown("""
 <style>
 
+/* MAIN BACKGROUND */
 .stApp {
-    background-color: #f4f8fb;
-    color: #263238;
+    background-color: #F0F8FA;
+    color: #263B46;
 }
 
-.main-title {
-    text-align: center;
-    color: #087f8c;
-    font-size: 38px;
-    font-weight: bold;
+/* MAIN CONTENT */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
 }
 
-.subtitle {
-    text-align: center;
-    color: #526777;
-    font-size: 17px;
-}
-
-/* Make alert text readable */
-[data-testid="stAlert"] {
-    color: #263238 !important;
-}
-
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span,
-[data-testid="stAlert"] div {
-    color: #263238 !important;
-}
-
-/* Sidebar */
+/* SIDEBAR */
 [data-testid="stSidebar"] {
-    background-color: #252735;
+    background-color: #087E8B;
 }
 
 [data-testid="stSidebar"] * {
-    color: white;
+    color: white !important;
 }
 
-/* Result metrics */
-[data-testid="stMetricValue"] {
-    color: #087f8c !important;
-    font-weight: bold;
+/* HEADINGS */
+h1, h2, h3 {
+    color: #087E8B !important;
 }
 
-/* Buttons */
-.stButton button {
-    border-radius: 8px;
-    font-weight: bold;
+/* MAIN TITLE */
+.main-title {
+    color: #087E8B;
+    text-align: center;
+    font-size: 38px;
+    font-weight: 800;
 }
 
-/* Footer */
+/* SUBTITLE */
+.subtitle {
+    color: #54717C;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* BUTTON */
+.stButton > button {
+    background-color: #087E8B !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: bold !important;
+    padding: 12px !important;
+}
+
+.stButton > button:hover {
+    background-color: #065F68 !important;
+}
+
+/* FILE UPLOADER */
+[data-testid="stFileUploader"] {
+    background-color: white;
+    border: 2px dashed #8CCBD0;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+/* RESULT METRICS */
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #D6E9EC;
+}
+
+/* IMAGES */
+[data-testid="stImage"] img {
+    border-radius: 12px;
+}
+
+/* FOOTER */
 .footer {
     text-align: center;
-    color: gray;
+    color: #66818B;
     font-size: 13px;
+    padding: 15px;
 }
 
 </style>
-""",unsafe_allow_html=True)
+""", unsafe_allow_html=True)
 # ---------------- PROJECT DIRECTORY ----------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
