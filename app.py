@@ -339,6 +339,3 @@ if uploaded_file is not None:
         st.error(
             f"Image processing error: {str(e)}"
         )
-    '</div>',
-    unsafe_allow_html=True
-)
