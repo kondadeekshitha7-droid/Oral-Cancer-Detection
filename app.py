@@ -30,13 +30,19 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
-/* SIDEBAR */
+/* LIGHT BLUE SIDEBAR */
 [data-testid="stSidebar"] {
-    background-color: #087E8B;
+    background-color: #DCEFF7;
 }
 
+/* SIDEBAR TEXT */
 [data-testid="stSidebar"] * {
-    color: white !important;
+    color: #244B60 !important;
+}
+
+/* SIDEBAR DIVIDERS */
+[data-testid="stSidebar"] hr {
+    border-color: #B5D5E3;
 }
 
 /* HEADINGS */
