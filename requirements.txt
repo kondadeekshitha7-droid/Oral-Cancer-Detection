@@ -1,0 +1,7 @@
+streamlit
+torch
+torchvision
+Pillow
+pandas
+scikit-learn
+matplotlib
