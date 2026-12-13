@@ -18,124 +18,45 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* MAIN BACKGROUND */
-.stApp {
-    background-color: #F0F8FA !important;
-    color: #263B46;
+/* FILE UPLOADER */
+[data-testid="stFileUploader"] {
+    background-color: #FFFFFF !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
 }
 
-/* MAIN CONTENT */
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+/* UPLOAD AREA */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #FFFFFF !important;
+    border: 2px dashed #75B9C9 !important;
+    border-radius: 12px !important;
 }
 
-/* LIGHT BLUE SIDEBAR */
-[data-testid="stSidebar"] {
-    background-color: #DCEFF7 !important;
+/* UPLOAD BUTTON */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #087E8B !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
 }
 
-[data-testid="stSidebar"] > div:first-child {
-    background-color: #DCEFF7 !important;
+/* BUTTON TEXT */
+[data-testid="stFileUploaderDropzone"] button * {
+    color: #FFFFFF !important;
 }
 
-/* SIDEBAR TEXT */
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] div {
+/* UPLOAD INSTRUCTIONS */
+[data-testid="stFileUploaderDropzoneInstructions"] * {
     color: #244B60 !important;
 }
 
-/* SIDEBAR DIVIDER */
-[data-testid="stSidebar"] hr {
-    border-color: #B5D5E3 !important;
-}
-
-/* MAIN TITLE */
-.main-title {
-    text-align: center;
-    color: #087E8B;
-    font-size: 38px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-/* SUBTITLE */
-.subtitle {
-    text-align: center;
-    color: #54717C;
-    font-size: 18px;
-    margin-bottom: 25px;
-}
-
-/* HEADINGS */
-h1, h2, h3 {
-    color: #087E8B !important;
-}
-
-/* BUTTON */
-.stButton > button {
-    background-color: #087E8B !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 10px !important;
-    padding: 12px 20px !important;
-    font-weight: bold !important;
-}
-
-.stButton > button:hover {
-    background-color: #065F68 !important;
-    color: white !important;
-}
-
-/* FILE UPLOADER */
-[data-testid="stFileUploader"] {
-    background-color: white;
-    border: 2px dashed #8CCBD0;
-    border-radius: 12px;
-    padding: 15px;
-}
-
-/* METRIC CARDS */
-[data-testid="stMetric"] {
-    background-color: white;
-    padding: 18px;
-    border-radius: 12px;
-    border: 1px solid #D6E9EC;
-}
-
-[data-testid="stMetricValue"] {
-    color: #087E8B !important;
-    font-weight: bold;
-}
-
-/* IMAGE */
-[data-testid="stImage"] img {
-    border-radius: 12px;
-}
-
-/* RESULT HEADING */
-.result-heading {
-    color: #087E8B;
-    font-size: 25px;
-    font-weight: bold;
-}
-
-/* FOOTER */
-.footer {
-    text-align: center;
-    color: #66818B;
-    font-size: 13px;
-    padding: 15px;
+/* FILE SIZE TEXT */
+[data-testid="stFileUploader"] small {
+    color: #456575 !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------- PROJECT DIRECTORY ----------------
 
